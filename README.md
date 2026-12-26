@@ -1,6 +1,6 @@
 # ai-character-mv-workflow
 
-An Antigravity custom skill for producing character-consistent AI music videos (MVs) from a single character reference photo, using a 1–3 recurring anchor performance scenes + 10+ multi-scene memory/outfit intercutting workflow.
+An Antigravity custom skill for producing character-consistent AI music videos (MVs) from a single character reference photo, using a **1–3 recurring anchor performance scenes + 10+ multi-scene memory/outfit intercutting** workflow.
 
 ## Structure
 

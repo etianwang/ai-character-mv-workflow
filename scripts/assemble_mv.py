@@ -9,6 +9,7 @@ Example:
         --output final_mv.mp4 \
         --width 1080 --height 1920 --fps 24 --fade-out 1.2
 """
+
 from __future__ import annotations
 
 import argparse
@@ -163,6 +164,7 @@ def main() -> None:
                 clip_path = (manifest_path.parent / clip_path).resolve()
             if not clip_path.is_file():
                 sys.exit(f"Error: clip #{idx} not found: {clip_path}")
+
             dst = tmp_dir / f"norm_{idx:03d}.mp4"
             dur = normalize_clip(
                 src=clip_path,
@@ -233,7 +235,6 @@ def main() -> None:
 
         if af_filters:
             final_cmd += ["-af", ",".join(af_filters)]
-
         final_cmd += [
             "-c:a",
             "aac",
