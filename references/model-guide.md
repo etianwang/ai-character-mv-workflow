@@ -69,3 +69,24 @@ without melting faces, distorting hands, or shifting art style.
 | **Automated in VM** | Bundled `scripts/assemble_mv.py` (`FFmpeg`) | User uploads their 10+ clips + BGM (+ optional lyrics) and wants a fast, repeatable automated 9:16 render with subtitles and fade-out. |
 | **Desktop / Mobile Manual Polish** | **剪映 (CapCut)** | Easiest for beat-syncing by hand, adding built-in anime fonts, soft glow/halation effects, and quick Bilibili/Douyin export. |
 | **Pro Post-Production** | **Premiere Pro / DaVinci Resolve** | Best for fine color grading across batches, optical flow retiming, and film grain/halation consistency. |
+
+
+---
+
+## 5. Battle-Tested Field Notes & Pitfall Fixes (Updated from Production)
+
+### A. Character Voice Cover (AI 翻唱)
+- **Weights.gg is defunct**: For niche/gacha characters without ready models, use **clean game voicelines (10–20s, dry) + `vocalremover.org` + Hugging Face `Plachta/Seed-VC` (V1 Singing tab)**.
+- **Seed-VC Singing Gate**: Must switch away from V2 speech tab to **V1** and check **`Use F0 conditioned model`** (`Diffusion Steps: 40–50`, `Length Adjust: 1.0`). Use calm/soft reference voicelines for ballads—avoid shouting battle lines.
+- **Warm Mixing Formula (Eliminate AI Dryness)**: Apply a warm downward-tilt EQ (+2.5 dB around 240Hz, -4 dB around 3.2k–5.5kHz) + **1.6s Warm Plate Convolution Reverb (`afir`)** with 22ms pre-delay and high/low-cut wet signal, plus slight mid-cut on the backing track around 1.4kHz.
+
+### B. Mixed-Reality Anime-in-Real-Life Stills (Niji 8)
+- **Pure White-Background Reference Trick**: Niji 8's Omni/Character Reference copies pose, framing, and background from the reference image—and **does not support `--ow`**. To prevent pose/background bleed (e.g., all shots sitting or inheriting a theme park), first generate a **100% solid white-background, neutral full-body standing 2D cel-shaded character sheet** as the character reference.
+- **Distance & Framing**: Avoid percentage descriptions ("40% of frame"); use explicit photography phrasing (`Wide-angle full-body standing shot visible from head to toe, showing casual sneakers standing firmly on the ground, generous headroom and vast background`).
+- **Real-Life Photo Background Without Manual Compositing**: Place a hazy matte mixed-reality reference in `Style reference` and prompt `2D cel-shaded anime character seamlessly integrated into a real photograph, hazy low-contrast faded matte film look, lifted blacks`.
+
+### C. I2V, Lip-Sync & Post-Production Polish
+- **Hailuo / MiniMax H3 Modes & Filter Safety**: Always switch from "全能参考" (Multi-ref) to **首帧 / 首尾帧 (First-frame I2V)** and set `9:16`. Avoid words that trigger domestic false-positive filters (`少女`, `坏笑`, `逗弄`, `微醺`, `卧室`, `卫生间`, `裙摆`); use neutral equivalents (`年轻女孩`, `俏皮微笑`, `温馨房间`, `洗漱台`, `衣摆`).
+- **Lip-Sync Best Practice**: Never ask I2V models to sing via text. Instead, keep Track B memories candid, and use **即梦 Avatar 2.0 (数字人)** on 1–3 Track A front-facing anchor stills paired with **isolated dry vocals (`.wav`, no backing track)** sliced to exact timestamps.
+- **Action Speed & Pacing**: Raw I2V clips often feel slow-motion. Keep lip-synced Track A clips strictly at **`1.0x`**, while speeding up Track B memory clips to **`1.60x–1.75x`** so full 4s gestures finish crisply inside 1.9–2.5s cuts.
+- **Per-Shot Color Balancing & Platform-Safe Subtitles**: Grade bright/high-contrast I2V outputs down (`brightness=-0.10, contrast=0.72` + lifted blacks) and boost overly washed-out shots (`contrast=1.18, saturation=1.42`) so all cuts share one matte film tone. Use poetic, non-explicit Chinese lyric translations to avoid Bilibili/Douyin moderation flags, and crop 5–9% to remove corner AI watermarks cleanly.
